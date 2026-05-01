@@ -1,0 +1,13 @@
+# One-click Render.com Blueprint — see https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: vedic-astro-app
+    runtime: python
+    plan: free
+    pythonVersion: "3.13"
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.13"

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Vedic Astrology — Sidereal Chart Generator</title>
+  <link rel="stylesheet" href="/static/style.css?v=9">
+</head>
+<body>
+  <header>
+    <h1>Vedic Astrology</h1>
+    <p class="sub">Sidereal (Lahiri) chart, planetary placements, D1–D60 vargas, and classical predictions.</p>
+  </header>
+
+  <main>
+    <section class="card form-card">
+      <h2>Birth details</h2>
+      <form id="birth-form">
+        <label>Name (optional)
+          <input type="text" name="name" placeholder="Native">
+        </label>
+
+        <label>Gender
+          <select name="gender" id="gender">
+            <option value="unspecified" selected>Prefer not to say</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+          </select>
+          <small>Customises spouse and marriage-related descriptions.</small>
+        </label>
+
+        <div class="row">
+          <label>Date of birth
+            <input type="date" name="date" required>
+          </label>
+          <label>Time of birth (24h, local)
+            <input type="time" name="time" step="60" required>
+          </label>
+        </div>
+
+        <label>Place of birth
+          <div class="place-row">
+            <input type="text" name="place" id="place" placeholder="e.g. Chennai, India" required>
+            <button type="button" id="resolve-place">Resolve</button>
+          </div>
+          <small id="place-status"></small>
+        </label>
+
+        <div class="row">
+          <label>Latitude <input type="number" step="any" name="latitude" id="latitude"></label>
+          <label>Longitude <input type="number" step="any" name="longitude" id="longitude"></label>
+        </div>
+
+        <label>Timezone
+          <input type="text" name="timezone" id="timezone" placeholder="auto (e.g. Asia/Kolkata or +5:30)">
+        </label>
+
+        <label>Language
+          <select name="lang" id="lang">
+            <option value="en" selected>English (default)</option>
+            <option value="ml">Malayalam — മലയാളം</option>
+            <option value="ta">Tamil — தமிழ்</option>
+            <option value="kn">Kannada — ಕನ್ನಡ</option>
+            <option value="te">Telugu — తెలుగు</option>
+            <option value="hi">Hindi — हिन्दी</option>
+            <option value="mr">Marathi — मराठी</option>
+            <option value="gu">Gujarati — ગુજરાતી</option>
+            <option value="fr">French — Français</option>
+            <option value="es">Spanish — Español</option>
+            <option value="ar">Arabic — العربية</option>
+            <option value="zh-CN">Mandarin — 中文</option>
+            <option value="de">German — Deutsch</option>
+          </select>
+          <small id="lang-hint">Translation may take 5–20 seconds the first time you change language. Translations are cached after that.</small>
+        </label>
+
+        <button type="submit" id="submit-btn">Generate Chart</button>
+      </form>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="card">
+        <h2>Summary</h2>
+        <div id="summary"></div>
+      </div>
+
+      <div class="card">
+        <h2>Planetary placements</h2>
+        <div class="table-wrap"><table id="planets-table"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Predictions</h2>
+        <div id="predictions"></div>
+      </div>
+
+      <div class="card">
+        <h2>Your Life — In Plain Language</h2>
+        <p class="card-sub">A short paragraph for each of the 20 charts, covering every area of life. Click any chart below for the full detailed reading.</p>
+        <div id="life-story"></div>
+      </div>
+
+      <div class="card">
+        <h2>Vimshottari Mahadasha</h2>
+        <div class="table-wrap"><table id="dasha-table"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>Divisional charts (D1 – D60)</h2>
+        <p class="card-sub">Click any tab to see the chart grid and the full detailed reading for that area of life.</p>
+        <div class="varga-tabs" id="varga-tabs"></div>
+        <div id="varga-display"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built with Swiss Ephemeris (pyswisseph). Predictions are classical Parashari indications, not divination.</p>
+  </footer>
+
+  <script src="/static/app.js?v=9"></script>
+</body>
+</html>

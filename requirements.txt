@@ -1,0 +1,15 @@
+# Vedic Astrology App — dependencies
+#
+# NOTE: If you hit "Failed building wheel" errors on Python 3.14,
+# please use Python 3.12 or 3.13 — most scientific wheels are pre-built there.
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pyswisseph>=2.10.3.2     # Swiss Ephemeris (sidereal calculations)
+pydantic>=2.9
+timezonefinder>=6.5.9    # uses h3>=4 (prebuilt wheels available)
+geopy>=2.4
+jinja2>=3.1
+python-multipart>=0.0.12
+tzdata>=2024.1           # Windows: zoneinfo needs the IANA tz database
+deep-translator>=1.11    # Free Google Translate (no API key required)
